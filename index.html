@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Estudiantes - Tarea 1</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="encabezado">
+        <h1>Plataforma Académica</h1>
+        <p class="subtitulo">Sistema de registro de estudiantes</p>
+    </header>
+
+    <nav class="menu-navegacion">
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#informacion">Información</a></li>
+            <li><a href="#registro">Registro</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <main class="contenido-principal">
+        <section id="inicio" class="seccion-bienvenida">
+            <h2>Bienvenido</h2>
+            <p>
+                Esta página integra HTML, CSS y JavaScript para mostrar cómo
+                trabajan estas tecnologías en conjunto. Completa el formulario
+                de registro y prueba la interactividad incluida.
+            </p>
+            <button id="btn-mostrar-info" class="boton-secundario" type="button">
+                Mostrar más información
+            </button>
+        </section>
+
+        <section id="informacion" class="seccion-info oculto">
+            <article class="tarjeta-info">
+                <h3>¿Qué aprenderás?</h3>
+                <p>
+                    A combinar etiquetas semánticas, estilos visuales y lógica
+                    en JavaScript para crear interfaces sencillas pero efectivas.
+                </p>
+            </article>
+            <article class="tarjeta-info">
+                <h3>Buenas prácticas</h3>
+                <p>
+                    Separar responsabilidades en archivos distintos, mantener el
+                    código indentado y evitar estilos en línea.
+                </p>
+            </article>
+        </section>
+
+        <section id="registro" class="seccion-formulario">
+            <h2>Formulario de Registro</h2>
+
+            <form
+                id="formulario-registro"
+                class="formulario"
+                action="https://httpbin.org/post"
+                method="POST"
+                novalidate>
+
+                <div class="campo">
+                    <label for="nombre">Nombre completo:</label>
+                    <input
+                        type="text"
+                        id="nombre"
+                        name="nombre"
+                        placeholder="Ej. Marcelo Romero"
+                        minlength="3"
+                        required>
+                </div>
+
+                <div class="campo">
+                    <label for="correo">Correo electrónico:</label>
+                    <input
+                        type="email"
+                        id="correo"
+                        name="correo"
+                        placeholder="ejemplo@correo.com"
+                        required>
+                </div>
+
+                <div class="campo">
+                    <label for="contrasena">Contraseña:</label>
+                    <input
+                        type="password"
+                        id="contrasena"
+                        name="contrasena"
+                        placeholder="Mínimo 6 caracteres"
+                        minlength="6"
+                        required>
+                </div>
+
+                <div class="campo">
+                    <label for="edad">Edad:</label>
+                    <input
+                        type="number"
+                        id="edad"
+                        name="edad"
+                        min="15"
+                        max="99"
+                        required>
+                </div>
+
+                <div class="campo">
+                    <label for="fecha-nacimiento">Fecha de nacimiento:</label>
+                    <input
+                        type="date"
+                        id="fecha-nacimiento"
+                        name="fechaNacimiento"
+                        required>
+                </div>
+
+                <div class="campo">
+                    <label for="carrera">Carrera:</label>
+                    <select id="carrera" name="carrera" required>
+                        <option value="">-- Selecciona una opción --</option>
+                        <option value="sistemas">Ingeniería en Sistemas</option>
+                        <option value="industrial">Ingeniería Industrial</option>
+                        <option value="civil">Ingeniería Civil</option>
+                        <option value="diseno">Diseño Gráfico</option>
+                    </select>
+                </div>
+
+                <fieldset class="campo-grupo">
+                    <legend>Género:</legend>
+                    <label class="opcion">
+                        <input type="radio" name="genero" value="masculino" required>
+                        Masculino
+                    </label>
+                    <label class="opcion">
+                        <input type="radio" name="genero" value="femenino">
+                        Femenino
+                    </label>
+                    <label class="opcion">
+                        <input type="radio" name="genero" value="otro">
+                        Otro
+                    </label>
+                </fieldset>
+
+                <fieldset class="campo-grupo">
+                    <legend>Intereses:</legend>
+                    <label class="opcion">
+                        <input type="checkbox" name="intereses" value="programacion">
+                        Programación
+                    </label>
+                    <label class="opcion">
+                        <input type="checkbox" name="intereses" value="diseno">
+                        Diseño
+                    </label>
+                    <label class="opcion">
+                        <input type="checkbox" name="intereses" value="bases-datos">
+                        Bases de datos
+                    </label>
+                </fieldset>
+
+                <div class="campo">
+                    <label class="opcion-terminos">
+                        <input type="checkbox" id="terminos" name="terminos" required>
+                        Acepto los términos y condiciones
+                    </label>
+                </div>
+
+                <div class="acciones">
+                    <button type="submit" class="boton-primario">Registrarse</button>
+                    <button type="reset" class="boton-secundario">Limpiar</button>
+                </div>
+
+                <p id="mensaje-resultado" class="mensaje" role="status"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer id="contacto" class="pie-pagina">
+        <p>&copy; 2026 Plataforma Académica - Tarea 1</p>
+        <p>Desarrollo Web - 8.º Semestre</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
